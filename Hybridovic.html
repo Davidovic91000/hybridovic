@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hybridovic</title>
+
+<style>
+body{font-family:Arial,sans-serif;background:#f2f2f2;margin:0}
+header{background:#000;color:#fff;text-align:center;padding:16px;font-size:24px}
+main{padding:16px}
+.seccion{margin-bottom:32px}
+.ejercicio{background:#fff;padding:14px;border-radius:14px;margin-bottom:14px}
+.ejercicio img{width:100%;max-width:400px;border-radius:10px;margin:10px 0}
+label{display:block;margin-top:6px}
+input{width:90px;padding:6px;font-size:16px}
+</style>
+</head>
+
+<body>
+<header>Hybridovic</header>
+<main id="app"></main>
+
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+
+const dias={
+1:[
+{n:"Back Squat",s:4,r:"5–6",img:"https://upload.wikimedia.org/wikipedia/commons/1/12/Squat_exercise.gif"},
+{n:"Zancadas",s:3,r:"8–10",img:"https://upload.wikimedia.org/wikipedia/commons/7/7e/Lunges_exercise.gif"},
+{n:"Peso Muerto Rumano",s:3,r:"8–10",img:"https://upload.wikimedia.org/wikipedia/commons/5/5e/Romanian_deadlift.gif"},
+{n:"Puente de Glúteo",s:3,r:"12–15",img:"https://upload.wikimedia.org/wikipedia/commons/8/8c/Glute_bridge.gif"}
+],
+2:[
+{n:"Press Banca",s:4,r:"5–6",img:"https://upload.wikimedia.org/wikipedia/commons/3/3a/Bench_press.gif"},
+{n:"Press Inclinado",s:3,r:"8–10",img:"https://upload.wikimedia.org/wikipedia/commons/8/8d/Incline_bench_press.gif"},
+{n:"Press Hombro",s:3,r:"8–10",img:"https://upload.wikimedia.org/wikipedia/commons/2/2c/Shoulder_press.gif"},
+{n:"Extensión Tríceps",s:3,r:"10–12",img:"https://upload.wikimedia.org/wikipedia/commons/6/6e/Triceps_extension.gif"}
+],
+3:[
+{n:"Peso Muerto",s:4,r:"4–5",img:"https://upload.wikimedia.org/wikipedia/commons/3/3d/Deadlift.gif"},
+{n:"Dominadas",s:3,r:"6–8",img:"https://upload.wikimedia.org/wikipedia/commons/5/5e/Pull-up.gif"},
+{n:"Remo Mancuerna",s:3,r:"8–10",img:"https://upload.wikimedia.org/wikipedia/commons/1/1b/Dumbbell_row.gif"},
+{n:"Curl Bíceps",s:3,r:"10–12",img:"https://upload.wikimedia.org/wikipedia/commons/7/75/Dumbbell_biceps_curl.gif"}
+]
+};
+
+const app=document.getElementById("app");
+
+for(let d=1;d<=3;d++){
+ const sec=document.createElement("div");
+ sec.className="seccion";
+ sec.innerHTML=`<h2>Día ${d}</h2>`;
+
+ dias[d].forEach(e=>{
+  const div=document.createElement("div");
+  div.className="ejercicio";
+
+  const wKey=`peso_${d}_${e.n}`;
+  const rKey=`reps_${d}_${e.n}`;
+
+  const savedW=localStorage.getItem(wKey)||"";
+  const savedR=localStorage.getItem(rKey)||"";
+
+  div.innerHTML=`
+   <h3>${e.n}</h3>
+   <img src="${e.img}">
+   <p><strong>${e.s}</strong> series · <strong>${e.r}</strong> reps recomendadas</p>
+
+   <label>Peso usado (kg):
+     <input type="number" value="${savedW}">
+   </label>
+
+   <label>Reps realizadas:
+     <input type="number" value="${savedR}">
+   </label>
+  `;
+
+  div.querySelectorAll("input")[0].addEventListener("input",ev=>{
+    localStorage.setItem(wKey,ev.target.value);
+  });
+  div.querySelectorAll("input")[1].addEventListener("input",ev=>{
+    localStorage.setItem(rKey,ev.target.value);
+  });
+
+  sec.appendChild(div);
+ });
+
+ app.appendChild(sec);
+}
+
+app.innerHTML+=`
+<h2>Nutrición (objetivo: perder grasa y definir)</h2>
+<ul>
+<li>Proteína en cada comida</li>
+<li>Verduras y fruta todos los días</li>
+<li>Carbohidratos principalmente alrededor del entreno</li>
+<li>Evitar bollería, refrescos y ultraprocesados</li>
+<li>Agua y buen descanso</li>
+</ul>
+`;
+
+});
+</script>
+</body>
+</html>
